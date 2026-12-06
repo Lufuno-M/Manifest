@@ -2130,9 +2130,9 @@ const PENDING = [];
 function renderPendingMark(){
   return `<div class="pending-mark"><span class="pending-label">pending<br>imagery</span></div>`;
 }
-function renderStage(o){
+function renderStage(o, priority = false){
   return o.asset
-    ? `<img src="${o.asset}" alt="${o.name}" loading="lazy">`
+    ? `<img src="${o.asset}" alt="${o.name}" loading="${priority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${priority ? 'high' : 'low'}">`
     : renderPendingMark();
 }
 
@@ -2184,7 +2184,7 @@ arrivalStageEl.style.transition = 'opacity 50ms linear';
 
 let arrivalObjData = OBJECTS[Math.floor(Math.random() * OBJECTS.length)];
 function paintArrival(){
-  arrivalStageEl.innerHTML = renderStage(arrivalObjData);
+  arrivalStageEl.innerHTML = renderStage(arrivalObjData, true);
   arrivalMakerEl.textContent = arrivalObjData.maker;
   arrivalNameEl.textContent = arrivalObjData.name;
 }
@@ -2277,7 +2277,7 @@ function paintIndex(q, category = 'All'){
   let html = '', last = null;
   list.forEach(o => {
     if (o.maker !== last){ html += `<div class="index-house">${o.maker}</div>`; last = o.maker; }
-    html += `<button type="button" class="index-row" data-id="${o.id}"><img src="${o.asset}" alt="" loading="lazy"><span class="n">${o.name}</span><span class="c">${o.category}</span></button>`;
+    html += `<button type="button" class="index-row" data-id="${o.id}"><img src="${o.asset}" alt="" loading="lazy" decoding="async"><span class="n">${o.name}</span><span class="c">${o.category}</span></button>`;
   });
   indexListEl.innerHTML = html || '<div class="bag-empty">Nothing matches.</div>';
   document.getElementById('index-count').textContent = String(list.length).padStart(2, '0');
@@ -2298,9 +2298,8 @@ function applyFilter(q){
   document.getElementById('field-count').textContent =
     String(visible).padStart(2, '0') + (filtered ? ' matching' : ' objects');
   document.getElementById('field-empty').style.display = visible === 0 ? 'block' : 'none';
-  paintIndex(q, activeCategory);
+  if (indexEl.classList.contains('open')) paintIndex(q, activeCategory);
 }
-paintIndex('');
 
 // Category chips — same filter, second axis
 const filtersEl = document.getElementById('field-filters');
@@ -2346,6 +2345,7 @@ searchInput.addEventListener('keydown', e => {
 const indexEl = document.getElementById('index');
 const indexBack = document.getElementById('index-backdrop');
 function openIndex(){
+  paintIndex(searchInput.value.trim().toLowerCase(), activeCategory);
   indexEl.classList.add('open'); indexBack.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -3270,11 +3270,16 @@ function applyWell(w, energy, opacityCap, isArrival, presence){
   }
 
 let lastFrameWork = 0;
+  let loopFrame = 0;
+  function scheduleLoop(){
+    if (!loopFrame && !document.hidden) loopFrame = requestAnimationFrame(loop);
+  }
   function loop(){
+    loopFrame = 0;
     const now = performance.now();
-    if (document.hidden){ requestAnimationFrame(loop); return; }
+    if (document.hidden) return;
     // Keep the ambient field fluid while avoiding 60 full layout/style passes per second.
-    if (now - lastFrameWork < 1000 / 30){ requestAnimationFrame(loop); return; }
+    if (now - lastFrameWork < 1000 / 30){ scheduleLoop(); return; }
     lastFrameWork = now;
     const dt = Math.min((now - lastFrame) / 1000, 0.1);
     lastFrame = now;
@@ -3351,9 +3356,13 @@ motionEnergy *= 0.93;
       applyWell(w, energy, 0.55, false, presence);
     });
 
-    requestAnimationFrame(loop);
+    scheduleLoop();
   }
-  loop();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && loopFrame){ cancelAnimationFrame(loopFrame); loopFrame = 0; }
+    else scheduleLoop();
+  });
+  scheduleLoop();
 })();
 </script>
 
