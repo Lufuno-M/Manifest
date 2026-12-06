@@ -3306,8 +3306,8 @@ function applyWell(w, energy, opacityCap, isArrival, presence){
     loopFrame = 0;
     const now = performance.now();
     if (document.hidden) return;
-    // Keep the ambient field fluid while avoiding 60 full layout/style passes per second.
-    if (now - lastFrameWork < 1000 / 30){ scheduleLoop(); return; }
+    // Keep the ambient field fluid at 60fps; object geometry is cached outside this loop.
+    if (now - lastFrameWork < 1000 / 60){ scheduleLoop(); return; }
     lastFrameWork = now;
     const dt = Math.min((now - lastFrame) / 1000, 0.1);
     lastFrame = now;
@@ -3331,11 +3331,12 @@ function applyWell(w, energy, opacityCap, isArrival, presence){
       p.el.style.opacity = (p.baseOpacity * (1 - bass * 0.06)).toFixed(3);
 });
 
-motionEnergy *= 0.93;
+motionEnergy *= Math.pow(0.93, dt * 30);
     const stillness = 1 - Math.min(motionEnergy, 1);
 
-    curX += (targetX - curX) * 0.05;
-    curY += (targetY - curY) * 0.05;
+    const pointerEase = 1 - Math.pow(0.88, dt * 30);
+    curX += (targetX - curX) * pointerEase;
+    curY += (targetY - curY) * pointerEase;
 
     const currentArrivalRect = arrivalRect;
     const arrivalVisible = !!currentArrivalRect && currentArrivalRect.bottom > 0 && currentArrivalRect.top < window.innerHeight;
