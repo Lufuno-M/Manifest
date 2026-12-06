@@ -2299,6 +2299,7 @@ function applyFilter(q){
     String(visible).padStart(2, '0') + (filtered ? ' matching' : ' objects');
   document.getElementById('field-empty').style.display = visible === 0 ? 'block' : 'none';
   if (indexEl.classList.contains('open')) paintIndex(q, activeCategory);
+  window.dispatchEvent(new Event('manifest:layout'));
 }
 
 // Category chips — same filter, second axis
@@ -3269,7 +3270,34 @@ function applyWell(w, energy, opacityCap, isArrival, presence){
     capEl.style.setProperty('--cap-opacity', presence.toFixed(3));
   }
 
-let lastFrameWork = 0;
+// Cache object geometry between scroll/resize/layout changes. The ambient
+  // loop can then animate attention without forcing layout reads every frame.
+  let rectRefreshFrame = 0;
+  let arrivalRect = null;
+  function scheduleRectRefresh(){
+    if (rectRefreshFrame) return;
+    rectRefreshFrame = requestAnimationFrame(() => {
+      rectRefreshFrame = 0;
+      arrivalRect = document.getElementById('arrival-obj').getBoundingClientRect();
+      wells.forEach(w => {
+        if (w.el.style.display === 'none' || w.el.classList.contains('is-offscreen')){
+          w.rect = null;
+        } else {
+          w.rect = w.el.getBoundingClientRect();
+        }
+      });
+    });
+  }
+  addEventListener('scroll', scheduleRectRefresh, { passive:true });
+  addEventListener('resize', scheduleRectRefresh, { passive:true });
+  addEventListener('load', scheduleRectRefresh, { once:true });
+  addEventListener('manifest:layout', scheduleRectRefresh);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleRectRefresh();
+  });
+  scheduleRectRefresh();
+
+  let lastFrameWork = 0;
   let loopFrame = 0;
   function scheduleLoop(){
     if (!loopFrame && !document.hidden) loopFrame = requestAnimationFrame(loop);
@@ -3309,8 +3337,8 @@ motionEnergy *= 0.93;
     curX += (targetX - curX) * 0.05;
     curY += (targetY - curY) * 0.05;
 
-    const arrivalRect = document.getElementById('arrival-obj').getBoundingClientRect();
-    const arrivalVisible = arrivalRect.bottom > 0 && arrivalRect.top < window.innerHeight;
+    const currentArrivalRect = arrivalRect;
+    const arrivalVisible = !!currentArrivalRect && currentArrivalRect.bottom > 0 && currentArrivalRect.top < window.innerHeight;
     if (arrivalVisible && stillness > 0.3){
       arrivalWell.dwell = Math.min(MAX, arrivalWell.dwell + dt * stillness * RISE * 0.6);
     } else {
@@ -3324,7 +3352,11 @@ motionEnergy *= 0.93;
         if (w.dwell / MAX < 0.01) w.episodeOpen = false;
         return;
       }
-      const r = w.el.getBoundingClientRect();
+      const r = w.rect;
+      if (!r){
+        w.dwell = Math.max(0, w.dwell - dt * DECAY);
+        return;
+      }
       const onscreen = r.bottom > -300 && r.top < window.innerHeight + 300;
       if (!onscreen){
         w.dwell = Math.max(0, w.dwell - dt * DECAY);
@@ -3523,6 +3555,7 @@ motionEnergy *= 0.93;
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
+    window.dispatchEvent(new Event('manifest:layout'));
   }, { rootMargin:'300px 0px' });
   document.querySelectorAll('.field-obj').forEach(el => observer.observe(el));
 })();
