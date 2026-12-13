@@ -411,6 +411,13 @@
   .record-price .amount{
     font-family:'Fraunces', serif; font-size:20px; color:var(--ink);
   }
+  .record-share{
+    display:block; margin:12px auto 0; padding:8px 4px;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);
+    border-bottom:1px solid var(--hairline);
+  }
+  .record-share:hover{color:var(--ink)}
 
   /* ---- buying: one primary action, one secondary, everything else tucked away ----
      The record's action area stays pinned to the bottom of the panel, so the
@@ -1591,6 +1598,7 @@ body.on-dark .sound-btn{ color:#EDEAF2; }
   <div class="record-price">
     <div class="amount" id="record-price-amount"></div>
   </div>
+  <button type="button" class="record-share" id="record-share">Share object ↗</button>
   <div class="record-actions" id="record-actions"></div>
 </div>
 
@@ -2519,8 +2527,21 @@ window.auditPrices = function(){
     sizeHint.textContent = '';
   });
 
-  function openRecord(o){
+  function objectUrl(o){
+    const url = new URL(window.location.href);
+    url.search = ''; url.hash = '';
+    url.searchParams.set('object', o.id);
+    return url.toString();
+  }
+  function syncObjectUrl(o, replace = false){
+    const url = objectUrl(o);
+    if (replace) history.replaceState({ manifestObject:o.id }, '', url);
+    else history.pushState({ manifestObject:o.id }, '', url);
+  }
+
+  function openRecord(o, fromUrl = false){
     current = o;
+    if (!fromUrl) syncObjectUrl(o);
     addBtn.textContent = 'Add to Bag';
     sizeHint.textContent = '';
     recordAssets = (o.assets && o.assets.length) ? o.assets : [o.asset];
@@ -2549,7 +2570,8 @@ window.auditPrices = function(){
     panel.classList.add('open');
   }
 
-  function closeRecord(){
+  function closeRecord(fromPop = false){
+    if (!fromPop && new URLSearchParams(location.search).has('object')) history.pushState({}, '', location.pathname + location.hash);
     document.body.style.overflow = '';
     backdrop.classList.remove('open');
     panel.classList.remove('open');
@@ -3115,8 +3137,31 @@ window.auditPrices = function(){
   sheetBack.addEventListener('click', closeSheet);
   paintBag();
 
+  const initialObjectId = new URLSearchParams(location.search).get('object');
+  if (initialObjectId){
+    const initialObject = OBJECTS.find(x => x.id === initialObjectId);
+    if (initialObject){ history.replaceState({ manifestObject:initialObjectId }, '', objectUrl(initialObject)); openRecord(initialObject, true); }
+  }
+
   backdrop.addEventListener('click', closeRecord);
   document.getElementById('record-close').addEventListener('click', closeRecord);
+  document.getElementById('record-share').addEventListener('click', async () => {
+    if (!current) return;
+    const url = objectUrl(current);
+    const shareData = { title: current.name + ' — MANIFEST', text: current.maker + ' · ' + current.name, url };
+    const btn = document.getElementById('record-share');
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+      else { window.prompt('Copy this object link', url); }
+    } catch (err) { if (err && err.name !== 'AbortError') { window.prompt('Copy this object link', url); } }
+    if (btn.textContent === 'Link copied') setTimeout(() => { btn.textContent = 'Share object ↗'; }, 1600);
+  });
+  window.addEventListener('popstate', () => {
+    const id = new URLSearchParams(location.search).get('object');
+    if (id) { const o = OBJECTS.find(x => x.id === id); if (o) openRecord(o, true); }
+    else closeRecord(true);
+  });
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (stageR.classList.contains('open')) closeReceipts();
