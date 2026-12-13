@@ -2220,7 +2220,8 @@ const arrivalMakerEl = document.getElementById('arrival-maker');
 const arrivalNameEl = document.getElementById('arrival-name');
 arrivalStageEl.style.transition = 'opacity 50ms linear';
 
-let arrivalObjData = OBJECTS[Math.floor(Math.random() * OBJECTS.length)];
+const arrivalPool = OBJECTS.filter(o => o.audience === 'Women');
+let arrivalObjData = arrivalPool[Math.floor(Math.random() * arrivalPool.length)];
 function paintArrival(){
   arrivalStageEl.innerHTML = renderStage(arrivalObjData, true);
   arrivalMakerEl.textContent = arrivalObjData.maker;
@@ -2234,9 +2235,9 @@ function scheduleArrivalDrift(){
     arrivalStageEl.style.opacity = '0';
     rotateThesis();
     setTimeout(() => {
-      let next = OBJECTS[Math.floor(Math.random() * OBJECTS.length)];
-      while (next.id === arrivalObjData.id && OBJECTS.length > 1){
-        next = OBJECTS[Math.floor(Math.random() * OBJECTS.length)];
+      let next = arrivalPool[Math.floor(Math.random() * arrivalPool.length)];
+      while (next.id === arrivalObjData.id && arrivalPool.length > 1){
+        next = arrivalPool[Math.floor(Math.random() * arrivalPool.length)];
       }
       arrivalObjData = next;
       paintArrival();
@@ -2361,6 +2362,7 @@ filtersEl.addEventListener('click', e => {
   setCategory(btn.dataset.cat);
   filtersEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+applyFilter('');
 document.getElementById('field-empty-reset').addEventListener('click', () => {
   const inp = document.getElementById('field-search-input');
   if (inp.value) inp.value = '';
