@@ -1491,6 +1491,107 @@ body.on-dark .sound-btn{ color:#EDEAF2; }
 .doc-eric .doc-payment{border-top:1px solid #d8dce9;padding-top:14px}
 .doc-eric .doc-closing{color:#3950A9;font-weight:700}
 @media(max-width:600px){.house-receipt.doc-eric{padding:28px 23px 30px}.doc-eric .doc-motif{margin:-28px -23px 23px}.doc-eric .doc-brand-head{gap:12px}.house-eric-emanuel .doc-brand-image{width:48px;height:40px}.doc-eric .doc-brand-caption{font-size:8px}.doc-eric .doc-title{font-size:32px}}
+
+/* MANIFEST — integrated identity / streetwear archive direction */
+:root{--mf-black:#151515;--mf-paper:#f0eee7;--mf-red:#e83227;--mf-blue:#2445d8;--mf-yellow:#e4ef55;--mf-rule:rgba(21,21,21,.24)}
+html{scroll-behavior:smooth}
+body{background:var(--mf-paper);color:var(--mf-black);font-family:'Archivo',sans-serif}
+.weather .cloud{mix-blend-mode:multiply;opacity:.45}
+.weather .cloud-1{background:radial-gradient(circle,hsl(197 65% 78%) 0%,transparent 68%)}
+.weather .cloud-2{background:radial-gradient(circle,hsl(211 55% 67%) 0%,transparent 68%)}
+.weather .cloud-3{background:radial-gradient(circle,hsl(258 43% 61%) 0%,transparent 70%)}
+.weather .cloud-4{background:radial-gradient(circle,hsl(328 45% 72%) 0%,transparent 68%)}
+nav{padding:17px clamp(16px,3vw,42px);border-bottom:1px solid var(--mf-rule);background:rgba(240,238,231,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.wordmark-nav{font-family:'Archivo',sans-serif;font-size:clamp(18px,2vw,25px);font-weight:800;letter-spacing:-.085em;color:var(--mf-black);opacity:1;transition:all .12s steps(2)}
+body[data-identity="1"] .wordmark-nav{font-family:'UnifrakturCook',serif;font-size:25px;letter-spacing:0;color:var(--mf-red)}
+body[data-identity="2"] .wordmark-nav{background:var(--mf-red);color:white;padding:5px 9px;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.07em}
+body[data-identity="3"] .wordmark-nav{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;-webkit-text-stroke:1px var(--mf-black);color:transparent}
+.nav-right{display:flex;align-items:center;gap:clamp(9px,1.6vw,22px);color:var(--mf-black);font-size:9px}
+.nav-btn,.bag-btn{font:9px 'JetBrains Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mf-black)!important;border:1px solid var(--mf-black)!important;padding:8px 10px!important;border-radius:0!important}
+.nav-btn:hover,.bag-btn:hover{background:var(--mf-black)!important;color:white!important}
+#field-count{font:9px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.arrival{min-height:91svh;padding:125px 20px 75px;justify-content:flex-start;overflow:hidden}
+.arrival:before{content:"M / ARCHIVE — JHB";position:absolute;top:105px;left:clamp(18px,4vw,56px);font:9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mf-black);background:var(--mf-yellow);padding:7px 9px;transform:rotate(-2deg)}
+.arrival:after{content:"OBJECTS / CULTURE / ATTENTION";position:absolute;right:clamp(18px,4vw,56px);top:105px;font:9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mf-black);writing-mode:vertical-rl}
+.arrival .wordmark{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(72px,17vw,220px);line-height:.78;letter-spacing:-.105em;text-transform:uppercase;color:var(--mf-black);text-shadow:4px 4px 0 rgba(232,50,39,.18)}
+.arrival .thesis{font:clamp(10px,1vw,13px) 'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--mf-black);margin-top:20px;min-height:1.5em;text-transform:uppercase;transition:opacity .12s steps(2)}
+.arrival-obj-wrap{width:min(49vw,390px);height:min(49vw,390px);margin-top:25px}
+.arrival-obj-wrap .stage{animation:none;filter:drop-shadow(10px 14px 0 rgba(21,21,21,.12))}
+.arrival-cap{margin-top:14px}
+.arrival-cap .maker{color:var(--mf-red);font-size:9px;font-weight:700}
+.arrival-cap .name{font-family:'Archivo',sans-serif;font-weight:600;font-size:13px}
+.scroll-cue{bottom:24px;opacity:.75}
+.scroll-cue svg{width:18px}
+.field-note{max-width:none;margin:0;padding:0 4vw 34px;text-align:left}
+.field-note p{font:clamp(18px,3vw,36px)/1.05 'Archivo',sans-serif;font-weight:700;letter-spacing:-.055em;text-transform:uppercase;max-width:900px;color:var(--mf-black)}
+.field-filters{max-width:none;justify-content:flex-start;gap:7px;padding:16px 4vw;margin:0 auto 4vh;border-top:1px solid var(--mf-rule);border-bottom:1px solid var(--mf-rule)}
+.field-filters button{font:9px 'JetBrains Mono',monospace;letter-spacing:.08em;border:1px solid var(--mf-black);padding:8px 11px;color:var(--mf-black);transition:background .12s,color .12s}
+.field-filters button.active,.field-filters button:hover{background:var(--mf-black);color:white;border-color:var(--mf-black)}
+.field{max-width:1240px;padding:0 clamp(12px,3vw,38px) 7vh}
+#field-objects{--w:clamp(145px,25vw,260px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,5vw,68px) clamp(14px,3vw,40px);align-items:start}
+.field-obj{width:100%;margin:0!important;animation:none!important;cursor:pointer;align-items:stretch}
+.field-obj .stage{aspect-ratio:1/1;background:rgba(255,255,255,.34);border:1px solid rgba(21,21,21,.10);padding:14px;filter:none!important;transition:transform .12s steps(2),background .12s}
+.field-obj:nth-child(4n+1) .stage{background:#e1dfd6}
+.field-obj:nth-child(4n+2) .stage{background:#d8dce0}
+.field-obj:nth-child(4n+3) .stage{background:#e4d9d2}
+.field-obj:hover .stage{transform:rotate(-1.5deg) scale(1.025);background:var(--mf-yellow)}
+.field-obj img{object-fit:contain}
+.field-obj .cap{width:100%;margin-top:10px;text-align:left;opacity:1!important;transform:none!important;pointer-events:none}
+.field-obj .cap .maker{font:9px 'JetBrains Mono',monospace;letter-spacing:.09em;color:var(--mf-red);font-weight:700}
+.field-obj .cap .name{font:600 14px/1.2 'Archivo',sans-serif;letter-spacing:-.025em;color:var(--mf-black)}
+.field-obj:after{content:"VIEW OBJECT ↗";display:block;margin-top:8px;font:8px 'JetBrains Mono',monospace;letter-spacing:.1em;opacity:.55}
+.field-outro{font:10px 'JetBrains Mono',monospace;color:var(--mf-black);border-top:1px solid var(--mf-rule);margin:0 4vw;padding:25px 0 55px;text-align:left}
+.pending-toggle{max-width:none;padding:0 4vw}
+.pending-toggle button{border-top:1px solid var(--mf-rule);color:var(--mf-black);font-size:9px}
+.pending-body.open{max-height:1000px}
+.pending-list{color:var(--mf-black)}
+.wall{background:transparent!important}
+.wall-body{background:transparent!important}
+.wall-lead{padding:9vh 5vw 5vh!important}
+.wall-kicker{font:9px 'JetBrains Mono',monospace!important;letter-spacing:.14em!important;text-transform:uppercase}
+.wall-lead h2{font:800 clamp(70px,15vw,190px)/.78 'Archivo',sans-serif!important;letter-spacing:-.1em!important;text-transform:uppercase!important}
+.wall-lead p{font:600 clamp(14px,2vw,20px)/1.2 'Archivo',sans-serif!important;letter-spacing:-.03em!important;text-transform:uppercase!important}
+.plate .text h3{font-family:'Archivo',sans-serif!important;font-weight:800!important;letter-spacing:-.07em!important;text-transform:uppercase}
+.wall-foot{font:9px 'JetBrains Mono',monospace!important;text-transform:uppercase;letter-spacing:.08em}
+footer{font:800 clamp(30px,7vw,80px)/.85 'Archivo',sans-serif!important;letter-spacing:-.09em!important;text-align:left!important;text-transform:uppercase!important;padding:55px 4vw 60px!important;color:var(--mf-paper)!important;background:var(--mf-black)!important}
+.record{border:1px solid var(--mf-black);border-radius:0!important;box-shadow:12px 12px 0 var(--mf-red)!important;background:var(--mf-paper)!important}
+.record-name{font-family:'Archivo',sans-serif!important;font-weight:800!important;letter-spacing:-.05em!important;text-transform:uppercase}
+.record-maker{color:var(--mf-red)!important}
+.record-actions{background:linear-gradient(rgba(240,238,231,0),var(--mf-paper) 16px)!important}
+.btn-black{background:var(--mf-black)!important;border-radius:0!important;font:700 12px 'JetBrains Mono',monospace!important;text-transform:uppercase;letter-spacing:.08em}
+.btn-line{border-radius:0!important;font:10px 'JetBrains Mono',monospace!important;text-transform:uppercase}
+.record-close{color:var(--mf-black)!important}
+.bag,.index{border-radius:0!important}
+.sound-btn{border-radius:0!important}
+#manifest-identity-strip{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 4vw;background:var(--mf-red);color:#fff;border-top:1px solid var(--mf-black);border-bottom:1px solid var(--mf-black);overflow:hidden}
+#manifest-identity-strip .strip-word{font:800 clamp(22px,4vw,44px)/.8 'Archivo',sans-serif;letter-spacing:-.09em}
+#manifest-identity-strip .strip-meta{font:9px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-align:right}
+#manifest-identity-strip .strip-symbol{font:32px/1 'Archivo',sans-serif;font-weight:800;color:var(--mf-yellow)}
+#manifest-brand-rail{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--mf-rule);border-bottom:1px solid var(--mf-rule);margin:0 4vw 5vh}
+#manifest-brand-rail>div{padding:16px 10px;border-right:1px solid var(--mf-rule);min-width:0}
+#manifest-brand-rail>div:last-child{border-right:0}
+#manifest-brand-rail b{display:block;font:800 clamp(17px,3vw,30px)/.9 'Archivo',sans-serif;letter-spacing:-.08em;text-transform:uppercase}
+#manifest-brand-rail span{display:block;margin-top:9px;font:8px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+#manifest-brand-rail>div:nth-child(2) b{font-family:'UnifrakturCook',serif;font-size:clamp(20px,3.3vw,34px);font-weight:700;letter-spacing:0}
+#manifest-brand-rail>div:nth-child(3) b{display:inline-block;background:var(--mf-red);color:#fff;padding:4px 7px}
+#manifest-brand-rail>div:nth-child(4) b{-webkit-text-stroke:1px var(--mf-black);color:transparent;letter-spacing:.05em}
+#manifest-archive-intro{position:relative;z-index:3;padding:5vh 4vw 2vh;border-top:1px solid var(--mf-rule)}
+#manifest-archive-intro .kicker{font:9px 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+#manifest-archive-intro h2{font:800 clamp(48px,10vw,120px)/.78 'Archivo',sans-serif;letter-spacing:-.1em;text-transform:uppercase;margin:18px 0 10px}
+#manifest-archive-intro p{font:600 12px/1.3 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:450px}
+@media(max-width:760px){
+ nav{padding:13px 14px}.wordmark-nav{font-size:18px}.nav-right{gap:6px}.nav-right #field-count{display:none}.nav-btn,.bag-btn{font-size:8px!important;padding:7px 8px!important}
+ .arrival{min-height:82svh;padding:135px 15px 65px}.arrival:before{top:83px;left:14px;font-size:7px}.arrival:after{top:83px;right:12px;font-size:7px}
+ .arrival .wordmark{font-size:clamp(64px,18vw,130px)}.arrival-obj-wrap{width:min(72vw,330px);height:min(72vw,330px);margin-top:24px}
+ .field-note{padding:0 16px 25px}.field-filters{padding:12px 14px;margin-bottom:3vh;gap:6px}.field-filters button{font-size:8px;padding:7px 9px}
+ .field{padding:0 12px 5vh}#field-objects{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+ .field-obj .stage{padding:8px}.field-obj .cap .name{font-size:12px}
+ #manifest-brand-rail{margin:0 14px 4vh;grid-template-columns:repeat(2,1fr)}#manifest-brand-rail>div:nth-child(2){border-right:0}#manifest-brand-rail>div:nth-child(-n+2){border-bottom:1px solid var(--mf-rule)}
+ #manifest-identity-strip{padding:12px 14px}#manifest-identity-strip .strip-meta{font-size:7px}
+ .wall-lead{padding:6vh 16px 4vh!important}.wall-lead h2{font-size:clamp(65px,18vw,120px)!important}
+}
+@media(prefers-reduced-motion:reduce){.field-obj,.arrival-obj-wrap .stage{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1539,6 +1640,16 @@ body.on-dark .sound-btn{ color:#EDEAF2; }
     <svg viewBox="0 0 12 20" fill="none"><path d="M1 1L6 19L11 1" stroke="#7A7160" stroke-width="1.2"/></svg>
   </div>
 </section>
+
+
+<div id="manifest-identity-strip" aria-label="Manifest identity"><span class="strip-word">MANIFEST</span><span class="strip-symbol">✳</span><span class="strip-meta">Independent archive<br>Johannesburg / South Africa</span></div>
+<div id="manifest-brand-rail" aria-label="Manifest wordmark expressions">
+ <div><b>MANIFEST</b><span>Primary wordmark</span></div>
+ <div><b>Manifest</b><span>Archive signature</span></div>
+ <div><b>MANIFEST</b><span>Filed / stamped</span></div>
+ <div><b>MANIFEST</b><span>Outline edition</span></div>
+</div>
+<div id="manifest-archive-intro"><div class="kicker">Manifest / Collection index</div><h2>Objects in rotation.</h2><p>Recognised for their design, history, presence or the culture around them.</p></div>
 
 <section class="field-note">
   <p id="field-note-text">hold still near a piece and the room answers in color.</p>
@@ -3616,5 +3727,17 @@ motionEnergy *= Math.pow(0.93, dt * 30);
   document.querySelectorAll('.field-obj').forEach(el => observer.observe(el));
 })();
 </script>
+
+<script>
+(function(){
+ const body=document.body,marks=[...document.querySelectorAll('#arrival,#field,#wall,.pending-toggle,footer')];
+ if(!('IntersectionObserver'in window))return;
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){let n=0;if(e.target.id==='field')n=1;else if(e.target.id==='wall')n=2;else if(e.target.classList.contains('pending-toggle')||e.target.tagName==='FOOTER')n=3;body.dataset.identity=String(n);}});
+ },{rootMargin:'-35% 0px -55% 0px',threshold:0});
+ marks.forEach(el=>io.observe(el));
+})();
+</script>
+
 </body>
 </html>
