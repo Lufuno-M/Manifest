@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f5">
+<title>Manifest — Motion & Identity Study 002</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,500,20,1&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#211f1b;--muted:#77736b;--line:rgba(33,31,27,.15);--paper:#fafaf7;--ease:cubic-bezier(.22,.61,.36,1);--blue:#9bc8d5;--violet:#aaa0d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;color:var(--ink);font-family:Archivo, sans-serif;background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid #655a9b;outline-offset:5px}
+.weather{position:fixed;inset:-15%;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 22% 15%,rgba(152,205,221,.46),transparent 35%),radial-gradient(ellipse at 83% 42%,rgba(180,164,219,.38),transparent 34%),radial-gradient(ellipse at 46% 88%,rgba(115,150,188,.25),transparent 38%),#fafaf7;animation:weather-breathe 24s ease-in-out infinite alternate}
+.weather:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(255,255,255,.3) 100%)}
+@keyframes weather-breathe{to{transform:scale(1.06) translate3d(-1%,1%,0);filter:hue-rotate(9deg)}}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(22px,5vw,74px);transition:padding .5s var(--ease),background .5s,border-color .5s;border-bottom:1px solid transparent}
+header.scrolled{padding-top:15px;padding-bottom:15px;background:rgba(250,250,247,.72);backdrop-filter:blur(18px);border-color:var(--line)}
+.brand{height:28px;display:flex;align-items:center;gap:10px;min-width:150px}
+.brand-word{font:500 15px Fraunces,serif;letter-spacing:.22em;opacity:1;transform:translateY(0);transition:opacity .42s var(--ease),transform .42s var(--ease);position:absolute}
+.brand-symbol{width:26px;height:26px;opacity:0;transform:scale(.72) rotate(-12deg);transition:opacity .42s var(--ease),transform .6s var(--ease)}
+.brand.compact .brand-word{opacity:0;transform:translateY(-7px)}.brand.compact .brand-symbol{opacity:1;transform:scale(1) rotate(0)}
+nav{display:flex;align-items:center;gap:clamp(18px,3.4vw,48px);font:10px JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#625e56}
+nav a{position:relative;padding:8px 0;transition:color .25s}nav a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:currentColor;transition:right .35s var(--ease)}nav a:hover{color:var(--ink)}nav a:hover:after{right:0}
+.menu-button{display:none;border:0;background:none;font:10px JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr minmax(280px, .78fr);align-items:center;gap:5vw;padding:130px clamp(24px,10vw,150px) 90px;max-width:1600px;margin:auto}
+.hero-copy{max-width:570px}
+.kicker,.micro{font:10px JetBrains Mono,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 34px}.kicker:before{content:"";width:26px;height:1px;background:currentColor}
+h1{font:400 clamp(54px,8.3vw,116px)/.94 Fraunces,serif;letter-spacing:-.055em;margin:0;max-width:650px}
+h1 span{display:block;font-style:italic;font-weight:400;color:#6e6a82;transition:opacity .65s,transform .65s}
+.hero-sub{font:italic 17px/1.65 Fraunces,serif;color:#625e56;max-width:330px;margin:34px 0 0}
+.hero-foot{display:flex;align-items:center;gap:22px;margin-top:48px}
+.text-link{font:10px JetBrains Mono,monospace;letter-spacing:.13em;text-transform:uppercase;padding:0 0 7px;border-bottom:1px solid rgba(33,31,27,.38);transition:padding .3s var(--ease),border-color .3s}
+.text-link:hover{padding-bottom:11px;border-color:var(--ink)}
+.hero-art{height:min(66vh,620px);min-height:350px;position:relative;display:grid;place-items:center;isolation:isolate}
+.orbital{width:min(37vw,450px);aspect-ratio:1;position:relative;animation:levitate 9s ease-in-out infinite}
+.orbital:before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.98),rgba(180,213,223,.42) 22%,rgba(128,139,185,.24) 47%,rgba(255,255,255,.12) 67%,transparent 70%);filter:blur(1px);box-shadow:inset 16px 20px 45px rgba(255,255,255,.75),0 30px 80px rgba(81,93,133,.1)}
+.arc{position:absolute;inset:12% 4%;border:1px solid rgba(74,86,130,.34);border-radius:50%;transform:rotate(-28deg) scaleY(.48);box-shadow:0 0 20px rgba(255,255,255,.6),inset 0 0 14px rgba(255,255,255,.5)}
+.arc.a{animation:turn 26s linear infinite}.arc.b{inset:1% 22%;transform:rotate(48deg) scaleY(.56);border-color:rgba(255,255,255,.85);animation:turn-reverse 32s linear infinite}.arc.c{inset:23% -2%;transform:rotate(72deg) scaleY(.37);border-color:rgba(104,113,169,.27);animation:turn 38s linear infinite}
+.core{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0 4%,rgba(235,243,244,.9) 13%,rgba(164,183,205,.55) 42%,rgba(111,103,157,.42) 70%,rgba(255,255,255,.5) 100%);box-shadow:inset -14px -18px 28px rgba(72,71,119,.13),inset 9px 10px 20px white,0 22px 44px rgba(72,71,119,.1)}
+.orbit-caption{position:absolute;bottom:8%;right:0;font:9px JetBrains Mono,monospace;letter-spacing:.14em;color:rgba(45,43,57,.55);text-transform:uppercase}
+@keyframes levitate{50%{transform:translateY(-13px) rotate(2deg)}}@keyframes turn{to{transform:rotate(332deg) scaleY(.48)}}@keyframes turn-reverse{to{transform:rotate(-312deg) scaleY(.56)}}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:0 clamp(24px,10vw,150px) 24px;border-bottom:1px solid var(--line);max-width:1600px;margin:auto}
+.section-intro h2{font:400 clamp(30px,4vw,48px) Fraunces,serif;letter-spacing:-.035em;margin:8px 0 0}
+.section-intro p{font:11px/1.6 JetBrains Mono,monospace;color:var(--muted);max-width:220px;margin:0 0 5px}
+.archive{max-width:1600px;margin:auto;padding:26px clamp(24px,10vw,150px) 130px}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,58px)}
+.specimen{min-width:0;padding:24px 0 0;cursor:pointer}
+.specimen-visual{height:clamp(190px,25vw,340px);display:grid;place-items:center;position:relative;overflow:hidden}
+.specimen-visual:before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(168,188,214,.13) 55%,transparent 72%);transition:transform .7s var(--ease)}
+.specimen:hover .specimen-visual:before{transform:scale(1.14)}
+.specimen-shape{width:45%;aspect-ratio:1;position:relative;transition:transform .8s var(--ease);filter:drop-shadow(0 20px 20px rgba(43,46,65,.13))}
+.specimen:hover .specimen-shape{transform:translateY(-8px) rotate(5deg)}
+.shape-one{border-radius:50%;background:radial-gradient(circle at 33% 25%,#fff 0 5%,#d8d7e9 23%,#8f91b9 53%,#555875 76%,#d7d6e4 100%);box-shadow:inset -12px -16px 25px rgba(35,37,66,.25),inset 8px 9px 18px white}
+.shape-two{width:42%;height:62%;aspect-ratio:auto;border-radius:48% 48% 42% 42%;background:linear-gradient(110deg,#fff 0%,#bfc4d4 25%,#f5f5f2 42%,#8189a3 68%,#e8e9e7 100%);transform:rotate(22deg);box-shadow:inset -9px -8px 18px rgba(33,36,57,.18),inset 5px 6px 10px white}
+.shape-three{width:56%;height:48%;aspect-ratio:auto;border:18px solid transparent;border-radius:50%;background:linear-gradient(130deg,#fff,#777f9d,#fff,#68708b) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;transform:rotate(-28deg)}
+.specimen-meta{display:flex;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line);font:9px JetBrains Mono,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.specimen-name{font:20px Fraunces,serif;margin:8px 0 0}
+.note{max-width:1600px;margin:auto;padding:90px clamp(24px,10vw,150px) 120px;display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid var(--line)}
+.note blockquote{font:italic clamp(24px,3vw,39px)/1.35 Fraunces,serif;margin:0;max-width:570px}
+.note-copy{font:12px/1.8 JetBrains Mono,monospace;color:var(--muted);max-width:350px;align-self:end}
+footer{padding:26px clamp(24px,5vw,74px);display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);font:9px JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.transition{position:fixed;inset:0;z-index:50;background:#e9edf1;pointer-events:none;transform:scaleY(0);transform-origin:bottom;transition:transform .65s var(--ease)}
+.transition.active{transform:scaleY(1);transform-origin:top}
+.transition-mark{position:absolute;inset:0;display:grid;place-items:center;font:italic 38px Fraunces,serif;color:rgba(35,40,57,.45);opacity:0;transition:opacity .3s .18s}.transition.active .transition-mark{opacity:1}
+.mobile-menu{display:none}
+@media(max-width:760px){header{padding:18px 22px}.brand{min-width:100px}nav{display:none}.menu-button{display:block}.mobile-menu{position:fixed;z-index:19;inset:0;background:rgba(248,249,247,.96);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;font:12px JetBrains Mono,monospace;letter-spacing:.15em;text-transform:uppercase;opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .35s,transform .35s}.mobile-menu.open{opacity:1;pointer-events:auto;transform:none}.hero{grid-template-columns:1fr;gap:0;padding:140px 28px 65px;min-height:auto}.hero-copy{position:relative;z-index:2}.hero-art{height:82vw;min-height:280px;margin-top:15px}.orbital{width:min(76vw,390px)}.hero-sub{margin-top:22px}.hero-foot{margin-top:30px}.section-intro{padding:25px 28px 20px;align-items:start;flex-direction:column;gap:10px}.section-intro p{max-width:300px}.archive{padding:10px 28px 80px}.archive-grid{grid-template-columns:1fr;gap:12px}.specimen{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:15px}.specimen-visual{height:190px}.specimen-info{align-self:center}.specimen-meta{font-size:8px}.specimen-name{font-size:18px}.note{padding:70px 28px 80px;grid-template-columns:1fr;gap:30px}.note-copy{align-self:start}footer{padding:22px 28px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="weather"></div>
+<header id="header"><a class="brand" id="brand" href="#top" aria-label="Manifest home"><span class="brand-word">MANIFEST</span><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32V8h5l11 15L31 8h5v24h-6V18L20 31 10 18v14z" fill="currentColor"/><circle cx="33" cy="7" r="3" fill="#8b83b7"/></svg></a>
+<nav aria-label="Main navigation"><a href="#archive">Archive</a><a href="#note">Field notes</a><a href="#about">About</a></nav><button class="menu-button" id="menuToggle" aria-expanded="false">Menu +</button></header>
+<div class="mobile-menu" id="mobileMenu"><a href="#archive">Archive</a><a href="#note">Field notes</a><a href="#about">About</a><a href="#top" id="menuClose">Close ×</a></div>
+<main id="top">
+<section class="hero">
+<div class="hero-copy"><p class="kicker">An archive of attention · Johannesburg</p><h1>Objects<br>with <span id="changingWord">presence.</span></h1><p class="hero-sub">A record of things worth noticing. Form, culture and the feeling that stays after the object is gone.</p><div class="hero-foot"><a class="text-link" href="#archive">Enter the archive <span aria-hidden="true">↗</span></a><span class="micro">A living collection / 2026</span></div></div>
+<div class="hero-art" aria-label="Abstract floating glass and metal form"><div class="orbital"><div class="arc a"></div><div class="arc b"></div><div class="arc c"></div><div class="core"></div></div><div class="orbit-caption">M / Field 001</div></div>
+</section>
+<section id="archive"><div class="section-intro"><div><div class="micro">01 / Selected objects</div><h2>Things that hold attention.</h2></div><p>Not everything needs to move. Not everything needs to explain itself.</p></div>
+<div class="archive"><div class="archive-grid">
+<article class="specimen" tabindex="0"><div class="specimen-visual"><div class="specimen-shape shape-one"></div></div><div class="specimen-info"><div class="specimen-meta"><span>Study / 001</span><span>Form</span></div><h3 class="specimen-name">A quieter kind of weight</h3></div></article>
+<article class="specimen" tabindex="0"><div class="specimen-visual"><div class="specimen-shape shape-two"></div></div><div class="specimen-info"><div class="specimen-meta"><span>Study / 002</span><span>Material</span></div><h3 class="specimen-name">Light, held briefly</h3></div></article>
+<article class="specimen" tabindex="0"><div class="specimen-visual"><div class="specimen-shape shape-three"></div></div><div class="specimen-info"><div class="specimen-meta"><span>Study / 003</span><span>Movement</span></div><h3 class="specimen-name">The space between</h3></div></article>
+</div></div></section>
+<section class="note" id="note"><blockquote>“Attention is not something to capture. It is something an object earns.”</blockquote><p class="note-copy">Manifest is an ongoing archive of objects, references and cultural fragments. A place to look a little longer. The interface should feel considered at every scale — from the first letter to the last transition.</p></section>
+</main>
+<footer id="about"><span>Manifest Archive</span><span>Johannesburg · South Africa</span><a href="#top">Return to beginning ↑</a></footer>
+<div class="transition" id="transition"><div class="transition-mark">Manifest</div></div>
+<script>
+const header=document.getElementById('header'),brand=document.getElementById('brand'),word=document.getElementById('changingWord'),menu=document.getElementById('mobileMenu'),toggle=document.getElementById('menuToggle');
+let lastCompact=false;
+function onScroll(){const compact=window.scrollY>90;if(compact!==lastCompact){brand.classList.toggle('compact',compact);header.classList.toggle('scrolled',compact);lastCompact=compact}}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const words=['presence.','memory.','character.','meaning.'];let wi=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{word.style.opacity='0';word.style.transform='translateY(8px)';setTimeout(()=>{wi=(wi+1)%words.length;word.textContent=words[wi];word.style.transform='translateY(0)';word.style.opacity='1'},450)},4200)}
+function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu +'}
+toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Close ×':'Menu +'});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(!target)return;e.preventDefault();closeMenu();const overlay=document.getElementById('transition');overlay.classList.add('active');setTimeout(()=>{target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>overlay.classList.remove('active'),220)},300)}));
+</script></body></html>
