@@ -1592,6 +1592,30 @@ footer{font:800 clamp(30px,7vw,80px)/.85 'Archivo',sans-serif!important;letter-s
 }
 @media(prefers-reduced-motion:reduce){.field-obj,.arrival-obj-wrap .stage{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 
+
+  /* Floating glass object: a temporary brand intervention inside the existing room. */
+  .arrival-orbit{position:absolute;z-index:1;left:50%;top:49%;width:min(86vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;isolation:isolate;opacity:.92}
+  .arrival-orbit .orb-glass{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.82) 0 2%,rgba(255,255,255,.34) 12%,transparent 34%),radial-gradient(circle at 65% 72%,rgba(113,104,174,.22),transparent 47%),radial-gradient(circle at 42% 45%,rgba(174,214,226,.28),rgba(175,159,219,.13) 48%,rgba(255,255,255,.06) 70%,transparent 73%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 18px 20px 44px rgba(255,255,255,.28),inset -18px -22px 48px rgba(83,91,151,.08),0 22px 70px rgba(72,75,135,.08);filter:blur(.2px);animation:manifest-orb-breathe 11s ease-in-out infinite}
+  .arrival-orbit .orb-ring{position:absolute;inset:17% 8%;border:1px solid rgba(255,255,255,.42);border-radius:50%;transform:rotate(-24deg) scaleY(.58);box-shadow:0 0 28px rgba(255,255,255,.22);animation:manifest-orbit-turn 34s linear infinite}
+  .arrival-orbit .orb-ring.ring-two{inset:5% 24%;transform:rotate(42deg) scaleY(.52);border-color:rgba(115,105,177,.2);animation-duration:46s;animation-direction:reverse}
+  .arrival-orbit .brand-mark{position:absolute;display:block;object-fit:contain;max-width:none;filter:drop-shadow(0 12px 20px rgba(46,43,75,.12));opacity:.84;will-change:transform}
+  .arrival-orbit .mark-palace{width:clamp(76px,12vw,132px);left:7%;top:30%;animation:manifest-mark-a 12s ease-in-out infinite}
+  .arrival-orbit .mark-supreme{width:clamp(88px,14vw,158px);right:4%;top:51%;animation:manifest-mark-b 14s ease-in-out infinite}
+  .arrival-orbit .mark-bape{width:clamp(58px,9vw,96px);left:23%;bottom:8%;animation:manifest-mark-c 13s ease-in-out infinite}
+  .arrival-orbit .orb-glint{position:absolute;width:7px;height:7px;border-radius:50%;right:23%;top:18%;background:rgba(255,255,255,.9);box-shadow:0 0 18px 7px rgba(255,255,255,.5)}
+  .arrival .wordmark,.arrival .thesis,.arrival-cap,.scroll-cue{position:relative;z-index:3}
+  .arrival-obj-wrap{z-index:2}
+  @keyframes manifest-orb-breathe{50%{transform:scale(1.045);filter:blur(1px) hue-rotate(12deg)}}
+  @keyframes manifest-orbit-turn{to{transform:rotate(336deg) scaleY(.58)}}
+  @keyframes manifest-mark-a{50%{transform:translate3d(9px,-13px,0) rotate(5deg)}}
+  @keyframes manifest-mark-b{50%{transform:translate3d(-10px,-9px,0) rotate(-4deg)}}
+  @keyframes manifest-mark-c{50%{transform:translate3d(7px,-11px,0) rotate(6deg)}}
+  @media(max-width:600px){.arrival-orbit{width:112vw;top:48%}.arrival-orbit .mark-palace{left:3%;top:27%;width:72px}.arrival-orbit .mark-supreme{right:2%;top:55%;width:88px}.arrival-orbit .mark-bape{left:17%;bottom:10%;width:56px}}
+  /* Quick, staggered arrival as each object enters the viewport. */
+  .field-obj .stage{opacity:0;transform:translate3d(0,16px,0) scale(.94)}
+  .field-obj.has-entered .stage{animation:manifest-object-pop .38s cubic-bezier(.18,.72,.24,1) both;animation-delay:var(--pop-delay,0ms)}
+  @keyframes manifest-object-pop{0%{opacity:0;transform:translate3d(0,16px,0) scale(.94)}72%{opacity:1;transform:translate3d(0,-3px,0) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){.arrival-orbit *{animation:none!important}.field-obj .stage{opacity:1;transform:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -1628,6 +1652,13 @@ footer{font:800 clamp(30px,7vw,80px)/.85 'Archivo',sans-serif!important;letter-s
 <section class="arrival" id="arrival">
   <div class="wordmark display">Manifest</div>
   <div class="thesis" id="thesis">recognized objects</div>
+  <div class="arrival-orbit" aria-hidden="true">
+    <div class="orb-glass"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div>
+    <img class="brand-mark mark-palace" src="https://i.logos-download.com/113963/29550-164459155054b139d4906700662e9c58.svg/Palace_Skateboards_Logo.svg?dl=" alt="" loading="eager" decoding="async">
+    <img class="brand-mark mark-supreme" src="assets/receipt-logo-supreme.png" alt="" loading="eager" decoding="async">
+    <img class="brand-mark mark-bape" src="https://www.pikpng.com/pngl/m/4-49818_bape-bathing-ape-logo-vector-clipart.png" alt="" loading="eager" decoding="async">
+    <span class="orb-glint"></span>
+  </div>
   <div class="arrival-obj-wrap" id="arrival-obj">
     <div class="halo" id="arrival-halo"></div>
     <div class="stage" id="arrival-stage"></div>
@@ -2357,7 +2388,8 @@ shuffled.forEach((o, i) => {
   el.dataset.id = o.id;
   el.style.setProperty('--x', X_PATTERN[i % X_PATTERN.length]);
   el.style.setProperty('--s', SCALE_PATTERN[i % SCALE_PATTERN.length]);
-  el.style.animationDuration = duration + 's';
+  el.style.setProperty('--pop-delay', (Math.min(i % 7, 6) * 28) + 'ms');
+   el.style.animationDuration = duration + 's';
   el.style.setProperty('--jitter-r', jr + 'deg');
   el.innerHTML = `
     <div class="halo"></div>
@@ -3721,7 +3753,10 @@ motionEnergy *= Math.pow(0.93, dt * 30);
 (function(){
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      if (entry.isIntersecting && !entry.target.classList.contains('has-entered')) entry.target.classList.add('has-entered');
+    });
     window.dispatchEvent(new Event('manifest:layout'));
   }, { rootMargin:'300px 0px' });
   document.querySelectorAll('.field-obj').forEach(el => observer.observe(el));
